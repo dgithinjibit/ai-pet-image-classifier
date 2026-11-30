@@ -5,7 +5,7 @@
 # TODO 0: Add your information below for Programmer & Date Created.                                                                             
 # PROGRAMMER: Daniel Githinji
 # DATE CREATED: 29/08/2026                                 
-# REVISED DATE: 31/08/2026
+# REVISED DATE: 30/11/2026
 # PURPOSE: Classifies pet images using a pretrained CNN model, compares these
 #          classifications to the true identity of the pets in the images, and
 #          summarizes how well the CNN performed on the image classification task. 
