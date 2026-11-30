@@ -24,6 +24,7 @@
 # Imports classifier function for using CNN to classify images 
 from classifier import classifier 
 
+
 # TODO 3: EDIT and ADD code BELOW to do the following that's stated in the 
 #       comments below that start with "TODO: 3" for the classify_images function 
 #       Specifically EDIT and ADD code to define the classify_images function. 

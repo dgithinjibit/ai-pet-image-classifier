@@ -40,6 +40,40 @@ def get_pet_labels(image_dir):
       List. The list contains for following item:
          index 0 = pet image label (string)
     """
-    # Replace None with the results_dic dictionary that you created with this
-    # function
-    return None
+    # Creates list of files in directory
+    in_files = listdir(image_dir)
+    
+    # Creates empty dictionary for the results (pet labels, etc.)
+    results_dic = dict()
+   
+    # Processes through each file in the directory
+    for idx in range(0, len(in_files), 1):
+       
+       # Skips file if starts with . (like .DS_Store of Mac OSX)
+       if in_files[idx][0] != ".":
+           
+           # Creates temporary label variable to hold pet label name extracted 
+           pet_label = ""
+           
+           # Extracts the pet label from the filename
+           # Convert to lowercase and split by underscores
+           low_pet_image = in_files[idx].lower()
+           word_list_pet_image = low_pet_image.split("_")
+           
+           # Build pet_label from words (excluding numbers and extensions)
+           for word in word_list_pet_image:
+               if word.isalpha():
+                   pet_label += word + " "
+           
+           # Strip trailing whitespace
+           pet_label = pet_label.strip()
+
+           # If filename doesn't already exist in dictionary add it
+           if in_files[idx] not in results_dic:
+              results_dic[in_files[idx]] = [pet_label]
+           else:
+               print("** Warning: Duplicate files exist in directory:", 
+                     in_files[idx])
+ 
+    # Return the results_dic dictionary
+    return results_dic
